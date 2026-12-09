@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700">
-  <rect width="1000" height="700" fill="#eaf3ec"/>
-  <circle cx="500" cy="315" r="115" fill="#d6e9da"/>
-  <path d="M470 237h90a14 14 0 0 1 14 14v145a14 14 0 0 1-14 14h-90a14 14 0 0 1-14-14V251a14 14 0 0 1 14-14Zm0 23v115h90V260Zm19 136h52v9h-52Z" fill="#23834b"/>
-  <text x="500" y="520" text-anchor="middle" fill="#61776a" font-family="Arial,sans-serif" font-size="29">Ready for a new home</text>
-</svg>
