@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Explore items{% endblock %}
+{% block content %}
+<section class="browse-wrap"><div class="container">
+  <div class="page-heading browse-heading"><span class="eyebrow">Student-to-student finds</span><h1>Find something <span class="text-green">good.</span></h1><p>Great stuff, fair prices, and a little less waste.</p></div>
+  <form class="filter-panel" method="get" action="{{ url_for('browse') }}">
+    <div class="row g-3 align-items-end">
+      <div class="col-lg-4"><label class="form-label" for="q">Search items</label><div class="input-icon"><i class="bi bi-search"></i><input id="q" class="form-control" name="q" placeholder="Try “calculator” or “textbook”" value="{{ filters.get('q','') }}"></div></div>
+      <div class="col-6 col-lg-2"><label class="form-label" for="category">Category</label><select class="form-select" name="category" id="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category }}" {% if filters.get('category') == category %}selected{% endif %}>{{ category }}</option>{% endfor %}</select></div>
+      <div class="col-6 col-lg-2"><label class="form-label" for="condition">Condition</label><select class="form-select" name="condition" id="condition"><option value="">Any condition</option>{% for condition in conditions %}<option value="{{ condition }}" {% if filters.get('condition') == condition %}selected{% endif %}>{{ condition }}</option>{% endfor %}</select></div>
+      <div class="col-6 col-lg-2"><label class="form-label" for="type">Listing type</label><select class="form-select" name="type" id="type"><option value="">All types</option>{% for type in listing_types %}<option value="{{ type }}" {% if filters.get('type') == type %}selected{% endif %}>{{ type }}</option>{% endfor %}</select></div>
+      <div class="col-6 col-lg-2"><label class="form-label" for="sort">Sort by</label><select class="form-select" name="sort" id="sort"><option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest</option><option value="price_low" {% if sort == 'price_low' %}selected{% endif %}>Price: low to high</option><option value="price_high" {% if sort == 'price_high' %}selected{% endif %}>Price: high to low</option></select></div>
+      <div class="col-12 d-flex gap-2"><button class="btn btn-primary px-4" type="submit">Find items</button><a class="btn btn-outline-secondary" href="{{ url_for('browse') }}">Clear filters</a></div>
+    </div>
+  </form>
+  {% if suggestions %}<div class="suggestion-callout"><span class="suggestion-icon"><i class="bi bi-lightbulb"></i></span><div><strong>Also worth a look</strong><p class="mb-2">A few similar finds you might like.</p><div class="d-flex flex-wrap gap-2">{% for item in suggestions %}<a href="{{ url_for('item_details', item_id=item.id) }}" class="suggestion-chip">{{ item.title }} <i class="bi bi-arrow-up-right"></i></a>{% endfor %}</div></div></div>{% endif %}
+  <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="results-title">{{ items|length }} <span>items to explore</span></h2></div>
+  <div class="row g-4">{% for item in items %}<div class="col-sm-6 col-lg-3">{% include "_item_card.html" %}</div>{% else %}<div class="col-12"><div class="empty-state empty-large"><span class="empty-icon"><i class="bi bi-search"></i></span><h3>No matching items yet</h3><p>Try a different search, or clear a filter to see more listings.</p><a class="btn btn-outline-primary" href="{{ url_for('browse') }}">Clear filters</a></div></div>{% endfor %}</div>
+</div></section>
+{% endblock %}

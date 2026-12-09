@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}List an item{% endblock %}
+{% block content %}
+<section class="form-page"><div class="container">
+  <div class="form-page-heading"><span class="eyebrow">Pass something on</span><h1>List an item</h1><p>Help another student find what they need. It only takes a minute.</p></div>
+  <form method="post" enctype="multipart/form-data" class="listing-form panel-card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-section-title"><span>01</span><div><h2>Tell us about it</h2><p>A clear title and honest description go a long way.</p></div></div>
+    <div class="row g-3">
+      <div class="col-md-8"><label class="form-label" for="title">Item name</label><input class="form-control" id="title" name="title" maxlength="100" required value="{{ request.form.get('title','') }}" placeholder="e.g. First-year physics textbook"></div>
+      <div class="col-md-4"><label class="form-label" for="category">Category</label><select class="form-select" id="category" name="category" required><option value="">Choose category</option>{% for category in categories %}<option {% if request.form.get('category') == category %}selected{% endif %}>{{ category }}</option>{% endfor %}</select></div>
+      <div class="col-12"><label class="form-label" for="description">Description</label><textarea class="form-control" id="description" name="description" maxlength="2000" rows="4" required placeholder="Share details that help someone decide...">{{ request.form.get('description','') }}</textarea></div>
+      <div class="col-md-6"><label class="form-label" for="item_condition">Condition</label><select class="form-select" name="item_condition" id="item_condition" required><option value="">Choose condition</option>{% for condition in conditions %}<option {% if request.form.get('item_condition') == condition %}selected{% endif %}>{{ condition }}</option>{% endfor %}</select></div>
+      <div class="col-md-6"><label class="form-label" for="listing_type">How would you like to pass it on?</label><select class="form-select" name="listing_type" id="listing_type" required><option value="">Choose listing type</option>{% for type in ['Sale','Donation','Exchange'] %}<option {% if request.form.get('listing_type') == type %}selected{% endif %}>{{ type }}</option>{% endfor %}</select></div>
+      <div class="col-md-6" id="priceField"><label class="form-label" for="price">Price (₹)</label><input class="form-control" id="price" name="price" type="number" min="0" step="1" value="{{ request.form.get('price','0') }}"></div>
+      <div class="col-md-6 d-none" id="exchangeField"><label class="form-label" for="exchange_preference">What would you like to exchange for?</label><input class="form-control" id="exchange_preference" name="exchange_preference" maxlength="160" value="{{ request.form.get('exchange_preference','') }}"></div>
+      <div class="col-md-6"><label class="form-label" for="contact">Contact details</label><input class="form-control" id="contact" name="contact" maxlength="160" required value="{{ request.form.get('contact','') }}" placeholder="Email or preferred campus contact"></div>
+      <div class="col-md-6"><label class="form-label" for="image">Item photo <span class="muted">(optional, max 5 MB)</span></label><input class="form-control" id="image" name="image" type="file" accept=".png,.jpg,.jpeg,.gif,.webp,image/png,image/jpeg,image/gif,image/webp"><div class="form-text">PNG, JPG, GIF, or WEBP. A clear photo helps your item stand out.</div></div>
+    </div>
+    <div class="form-submit-row"><a href="{{ url_for('my_listings') }}" class="btn btn-link text-secondary">Cancel</a><button type="submit" class="btn btn-primary btn-lg">Publish listing <i class="bi bi-arrow-right ms-2"></i></button></div>
+  </form>
+</div></section>
+{% endblock %}

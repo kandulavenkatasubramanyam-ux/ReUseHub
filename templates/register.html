@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Join ReUseHub{% endblock %}
+{% block content %}
+<section class="auth-section"><div class="auth-card auth-card-wide">
+  <div class="auth-brand"><span class="brand-mark"><i class="bi bi-arrow-repeat"></i></span></div>
+  <span class="eyebrow">Your campus, a little greener</span><h1>Create your account</h1><p class="muted">Join students giving useful things a second life.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row g-3">
+      <div class="col-12"><label class="form-label" for="full_name">Full name</label><input class="form-control" id="full_name" name="full_name" required maxlength="100" autocomplete="name" value="{{ request.form.get('full_name','') }}"></div>
+      <div class="col-md-6"><label class="form-label" for="student_id">Student ID</label><input class="form-control" id="student_id" name="student_id" required maxlength="40" value="{{ request.form.get('student_id','') }}"></div>
+      <div class="col-md-6"><label class="form-label" for="email">Student email</label><input class="form-control" id="email" name="email" type="email" required autocomplete="email" value="{{ request.form.get('email','') }}"></div>
+      <div class="col-md-6"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" minlength="8" required autocomplete="new-password"></div>
+      <div class="col-md-6"><label class="form-label" for="confirm_password">Confirm password</label><input class="form-control" id="confirm_password" name="confirm_password" type="password" minlength="8" required autocomplete="new-password"></div>
+    </div>
+    <button class="btn btn-primary w-100 btn-lg mt-4" type="submit">Create account <i class="bi bi-arrow-right ms-2"></i></button>
+  </form>
+  <p class="auth-switch">Already a member? <a href="{{ url_for('login') }}">Log in</a></p>
+</div></section>
+{% endblock %}

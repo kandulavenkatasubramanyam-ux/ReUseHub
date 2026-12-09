@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Confirm handoff{% endblock %}
+{% block content %}
+<section class="dashboard-wrap"><div class="container">
+  <div class="page-heading"><span class="eyebrow">QR handoff verification</span><h1>Complete this handoff</h1><p>The buyer’s QR confirms this accepted request. Check the item and, for a sale, confirm payment in your UPI app.</p></div>
+  <div class="panel-card handoff-confirm-card">
+    <span class="eyebrow">{{ item.listing_type }} request</span>
+    <h2>{{ item.title }}</h2>
+    {% if payment_required %}
+      <p class="handoff-amount">₹{{ '%.2f'|format(item.price) }}</p>
+      <div class="alert alert-warning">Payment happens outside ReUseHub. We cannot verify it automatically; confirm the payment in your UPI app before continuing.</div>
+    {% endif %}
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if payment_required %}<div class="form-check mb-3"><input class="form-check-input" id="payment_confirmed" name="payment_confirmed" type="checkbox" value="yes" required><label class="form-check-label" for="payment_confirmed">I checked my UPI app and confirm that I received ₹{{ '%.2f'|format(item.price) }}.</label></div>{% endif %}
+      <button class="btn btn-primary btn-lg" type="submit">Confirm handoff</button>
+      <a class="btn btn-outline-secondary btn-lg ms-2" href="{{ url_for('requests_page') }}">Cancel</a>
+    </form>
+  </div>
+</div></section>
+{% endblock %}

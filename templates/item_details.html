@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block content %}
+<section class="detail-wrap"><div class="container">
+  <div class="detail-breadcrumb"><a href="{{ url_for('browse') }}"><i class="bi bi-arrow-left me-1"></i> Back to explore</a><span> / {{ item.category }}</span></div>
+  <div class="row g-5">
+    <div class="col-lg-6"><div class="detail-image-wrap"><img src="{{ item_image_url(item) }}" alt="{{ item.title }}" class="detail-image"><span class="badge listing-badge badge-{{ item.listing_type|lower }}">{{ item.listing_type }}</span></div></div>
+    <div class="col-lg-6">
+      <div class="detail-info">
+        <div class="d-flex align-items-center gap-2 mb-3"><span class="eyebrow">{{ item.category }}</span><span class="condition-pill"><i class="bi bi-circle-fill"></i> {{ item.item_condition }}</span></div>
+        <h1>{{ item.title }}</h1>
+        <div class="detail-price">{% if item.listing_type == 'Sale' %}₹{{ '%.0f'|format(item.price) }}{% elif item.listing_type == 'Donation' %}Free to a good home{% else %}Exchange{% endif %}</div>
+        <p class="detail-description">{{ item.description }}</p>
+        {% if item.exchange_preference %}<div class="exchange-note"><i class="bi bi-arrow-left-right"></i><span><strong>Hoping to exchange for</strong><br>{{ item.exchange_preference }}</span></div>{% endif %}
+        <div class="seller-panel"><div class="seller-avatar">{{ item.seller_name[:1]|upper }}</div><div><span class="eyebrow">Listed by</span><strong>{{ item.seller_name }}</strong></div><span class="seller-campus ms-auto"><i class="bi bi-mortarboard"></i> Student</span></div>
+        {% if item.status == 'Available' %}
+          {% if current_user and current_user.id != item.seller_id %}
+          <form method="post" action="{{ url_for('request_item', item_id=item.id) }}" class="request-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="form-label" for="message">Add a message (optional)</label><textarea class="form-control mb-3" id="message" name="message" maxlength="500" rows="3" placeholder="Say hello and suggest a convenient handoff..."></textarea>
+            <button class="btn btn-primary btn-lg w-100" type="submit"><i class="bi bi-send me-2"></i>Send a request</button>
+          </form>
+          {% elif current_user and current_user.id == item.seller_id %}
+          <a class="btn btn-outline-primary btn-lg w-100" href="{{ url_for('edit_item', item_id=item.id) }}">Manage your listing</a>
+          {% elif not current_user %}
+          <a class="btn btn-primary btn-lg w-100" href="{{ url_for('login') }}">Log in to request this item</a>
+          {% endif %}
+        {% else %}<div class="status-banner"><i class="bi bi-info-circle"></i> This item is {{ item.status|lower }}.</div>{% endif %}
+        {% if current_user and current_user.id != item.seller_id %}
+        <div class="d-flex gap-2 mt-3">
+          <form method="post" action="{{ url_for('toggle_wishlist', item_id=item.id) }}" class="flex-fill"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-secondary w-100" type="submit"><i class="bi bi-heart{% if wishlisted %}-fill text-danger{% endif %} me-1"></i>{% if wishlisted %}Saved{% else %}Save item{% endif %}</button></form>
+          <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#reportForm"><i class="bi bi-flag me-1"></i>Report</button>
+        </div>
+        <div class="collapse mt-3" id="reportForm"><form method="post" action="{{ url_for('report_item', item_id=item.id) }}" class="report-box"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label class="form-label" for="reason">Why are you reporting this item?</label><textarea class="form-control mb-2" id="reason" name="reason" minlength="5" maxlength="500" required></textarea><button class="btn btn-sm btn-outline-danger" type="submit">Submit report</button></form></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div></section>
+{% endblock %}

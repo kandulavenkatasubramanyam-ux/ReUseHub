@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}My wishlist{% endblock %}
+{% block content %}
+<section class="dashboard-wrap"><div class="container">
+  <div class="page-heading"><span class="eyebrow">Keep the good finds close</span><h1>My wishlist</h1><p>Items you’ve saved for later.</p></div>
+  <div class="row g-4">{% for item in items %}<div class="col-sm-6 col-lg-3"><div class="position-relative">{% include "_item_card.html" %}<form method="post" action="{{ url_for('toggle_wishlist', item_id=item.id) }}" class="wishlist-remove"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-light btn-sm" aria-label="Remove {{ item.title }} from wishlist"><i class="bi bi-heart-fill text-danger"></i></button></form></div></div>{% else %}<div class="col-12"><div class="empty-state empty-large"><span class="empty-icon"><i class="bi bi-heart"></i></span><h3>Your wishlist is waiting</h3><p>Save a listing you like and it’ll be right here.</p><a class="btn btn-primary" href="{{ url_for('browse') }}">Explore items</a></div></div>{% endfor %}</div>
+</div></section>
+{% endblock %}

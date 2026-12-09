@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}My listings{% endblock %}
+{% block content %}
+<section class="dashboard-wrap"><div class="container">
+  <div class="page-heading d-flex justify-content-between align-items-end flex-wrap gap-3"><div><span class="eyebrow">Your corner of the marketplace</span><h1>My listings</h1><p>Keep track of items you’ve shared with the campus.</p></div><a class="btn btn-primary" href="{{ url_for('add_item') }}"><i class="bi bi-plus-lg me-2"></i>List an item</a></div>
+  <div class="row g-4">{% for item in items %}
+    <div class="col-md-6 col-xl-4"><div class="listing-manage-card">
+      <div class="manage-image"><img src="{{ item_image_url(item) }}" alt="{{ item.title }}"><span class="status-badge status-{{ item.status|lower }}">{{ item.status }}</span></div>
+      <div class="manage-content"><div class="d-flex justify-content-between gap-2"><span class="eyebrow">{{ item.category }}</span><span class="listing-type-small">{{ item.listing_type }}</span></div><h2>{{ item.title }}</h2><p>{{ item.description|truncate(115) }}</p>
+        <div class="manage-actions">
+          {% if item.status == 'Available' %}<a class="btn btn-sm btn-outline-primary" href="{{ url_for('edit_item', item_id=item.id) }}"><i class="bi bi-pencil me-1"></i>Edit</a>{% endif %}
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('requests_page') }}">Requests</a>
+          {% if item.status == 'Reserved' %}<span class="text-muted small">Complete handoff by scanning the buyer’s QR code.</span>{% endif %}
+          {% if item.status == 'Available' %}<form method="post" action="{{ url_for('delete_item', item_id=item.id) }}" class="ms-auto m-0"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-link text-danger" type="submit" data-confirm="Delete this listing? This cannot be undone."><i class="bi bi-trash"></i></button></form>{% endif %}
+        </div>
+      </div>
+    </div></div>
+  {% else %}<div class="col-12"><div class="empty-state empty-large"><span class="empty-icon"><i class="bi bi-box-seam"></i></span><h3>No listings yet</h3><p>Give an unused item a new home on campus.</p><a class="btn btn-primary" href="{{ url_for('add_item') }}">List your first item</a></div></div>{% endfor %}</div>
+</div></section>
+{% endblock %}

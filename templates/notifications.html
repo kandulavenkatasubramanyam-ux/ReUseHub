@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<section class="dashboard-wrap"><div class="container">
+  <div class="page-heading d-flex justify-content-between align-items-end flex-wrap gap-3"><div><span class="eyebrow">Stay in the loop</span><h1>Notifications</h1><p>Requests and handoff updates, all in one place.</p></div>{% if notifications %}<form method="post" action="{{ url_for('mark_notifications_read') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-secondary" type="submit"><i class="bi bi-check2-all me-1"></i>Mark all read</button></form>{% endif %}</div>
+  <div class="panel-card notification-list">
+    {% for note in notifications %}<a class="notification-row {% if not note.is_read %}unread{% endif %}" href="{{ note.url }}"><span class="notification-icon"><i class="bi bi-bell"></i></span><span class="notification-copy"><strong>{{ note.message }}</strong><small>{{ note.created_at }}</small></span>{% if not note.is_read %}<span class="unread-dot"></span>{% endif %}<i class="bi bi-chevron-right"></i></a>
+    {% else %}<div class="empty-state empty-large"><span class="empty-icon"><i class="bi bi-bell"></i></span><h3>Nothing new</h3><p>When something happens with your listings, you’ll see it here.</p></div>{% endfor %}
+  </div>
+</div></section>
+{% endblock %}

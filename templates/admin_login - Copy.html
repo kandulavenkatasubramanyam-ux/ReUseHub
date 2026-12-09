@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Admin login{% endblock %}
+{% block content %}
+<section class="auth-section"><div class="auth-card">
+  <div class="auth-brand"><span class="brand-mark"><i class="bi bi-shield-lock"></i></span></div>
+  <span class="eyebrow">Restricted access</span><h1>Admin sign in</h1><p class="muted">This area is for authorized ReUseHub administrators.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3"><label class="form-label" for="email">Admin email</label><input class="form-control" id="email" name="email" type="email" required autocomplete="username"></div>
+    <div class="mb-3"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" required autocomplete="current-password"></div>
+    <button class="btn btn-primary w-100 btn-lg mt-2" type="submit">Continue to admin</button>
+  </form>
+</div></section>
+{% endblock %}

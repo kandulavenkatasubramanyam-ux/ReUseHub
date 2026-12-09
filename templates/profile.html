@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Your profile{% endblock %}
+{% block content %}
+<section class="form-page"><div class="container">
+  <div class="form-page-heading"><span class="eyebrow">Account settings</span><h1>Your profile</h1><p>Set a UPI ID so buyers can pay for accepted sale requests.</p></div>
+  <form method="post" class="listing-form panel-card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label" for="full_name">Full name</label><input class="form-control" id="full_name" value="{{ profile.full_name }}" readonly></div>
+      <div class="col-md-6"><label class="form-label" for="email">Email</label><input class="form-control" id="email" value="{{ profile.email }}" readonly></div>
+      <div class="col-12"><label class="form-label" for="upi_id">UPI ID</label><input class="form-control" id="upi_id" name="upi_id" maxlength="100" autocomplete="off" placeholder="name@bank" value="{{ request.form.get('upi_id', profile.upi_id or '') }}"><div class="form-text">Your UPI ID is shown to buyers only after you accept a sale request. Leave blank to remove it.</div></div>
+    </div>
+    <div class="form-submit-row"><button type="submit" class="btn btn-primary btn-lg">Save profile</button></div>
+  </form>
+</div></section>
+{% endblock %}

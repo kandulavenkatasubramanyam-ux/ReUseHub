@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Reuse impact{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>{% endblock %}
+{% block content %}
+<section class="impact-page"><div class="impact-hero"><div class="container"><span class="eyebrow text-white-50">A community making a difference</span><h1>Our impact, <span>in motion.</span></h1><p>Every completed handoff keeps a useful item in circulation and connects students across campus.</p><div class="impact-hero-stats"><div><strong>{{ totals.completed or 0 }}</strong><span>Successful handoffs</span></div><div><strong>{{ totals.donations or 0 }}</strong><span>Donations shared</span></div><div><strong>{{ totals.exchanges or 0 }}</strong><span>Exchanges made</span></div></div></div></div>
+  <div class="container impact-content">
+    <div class="my-impact-card"><div class="my-impact-icon"><i class="bi bi-stars"></i></div><div><span class="eyebrow">Your contribution</span><h2>{{ my_total }} <span>completed reuse activities</span></h2><p>You’ve earned <strong>{{ impact_score }} impact points</strong> by taking part in campus reuse.</p></div><a class="btn btn-primary ms-lg-auto" href="{{ url_for('browse') }}">Keep it going <i class="bi bi-arrow-right ms-1"></i></a></div>
+    <div class="row g-4">
+      <div class="col-lg-6"><div class="chart-card"><div class="panel-heading"><div><h2>What’s being reused</h2><p>Completed transactions by item category.</p></div></div>{% if categories %}<div class="chart-container"><canvas id="categoryChart" aria-label="Reuse by item category"></canvas></div>{% else %}<div class="chart-empty">Complete the first handoff to see categories here.</div>{% endif %}</div></div>
+      <div class="col-lg-6"><div class="chart-card"><div class="panel-heading"><div><h2>Community activity</h2><p>Completed handoffs over the last six months.</p></div></div><div class="chart-container"><canvas id="monthlyChart" aria-label="Monthly reuse activity"></canvas></div></div></div>
+    </div>
+    <div class="estimate-note"><i class="bi bi-info-circle"></i><p><strong>A note on impact:</strong> These counts are based on completed ReUseHub transactions. Impact points are a simple engagement measure; any broader environmental benefits are estimates, not scientifically verified measurements.</p></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  const categoryLabels = {{ categories.keys()|list|tojson }};
+  const categoryValues = {{ categories.values()|list|tojson }};
+  const monthlyLabels = {{ month_labels|tojson }};
+  const monthlyValues = {{ month_values|tojson }};
+  if (window.Chart) {
+    const palette = ['#18864b', '#56b779', '#b9dfc5', '#f4b65b', '#7da6d8', '#b69ad7', '#ee947e'];
+    const categoryCanvas = document.getElementById('categoryChart');
+    if (categoryCanvas && categoryLabels.length) new Chart(categoryCanvas, {type:'doughnut',data:{labels:categoryLabels,datasets:[{data:categoryValues,backgroundColor:palette,borderWidth:0,hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:18,font:{family:'DM Sans'}}}}}});
+    const monthlyCanvas = document.getElementById('monthlyChart');
+    if (monthlyCanvas) new Chart(monthlyCanvas, {type:'bar',data:{labels:monthlyLabels,datasets:[{label:'Completed handoffs',data:monthlyValues,backgroundColor:'#238b50',borderRadius:7,maxBarThickness:34}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,ticks:{precision:0},grid:{color:'#edf1ed'}}}}});
+  }
+</script>
+{% endblock %}

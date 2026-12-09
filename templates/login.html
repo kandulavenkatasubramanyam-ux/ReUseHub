@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="auth-section"><div class="auth-card">
+  <div class="auth-brand"><span class="brand-mark"><i class="bi bi-arrow-repeat"></i></span></div>
+  <span class="eyebrow">Good to have you back</span><h1>Welcome back</h1><p class="muted">Log in to your campus reuse community.</p>
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3"><label class="form-label" for="email">Student email</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" required value="{{ request.form.get('email','') }}"></div>
+    <div class="mb-3"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-primary w-100 btn-lg mt-2" type="submit">Log in <i class="bi bi-arrow-right ms-2"></i></button>
+  </form>
+  <p class="auth-switch">New to ReUseHub? <a href="{{ url_for('register') }}">Create an account</a></p>
+</div></section>
+{% endblock %}

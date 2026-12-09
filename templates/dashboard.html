@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Your dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-wrap">
+  <div class="container">
+    <div class="page-heading d-flex justify-content-between align-items-end flex-wrap gap-3">
+      <div><span class="eyebrow">Your ReUseHub</span><h1>Hey, {{ current_user.full_name.split(' ')[0] }} <span class="wave">✦</span></h1><p>Here’s what’s happening in your reuse community.</p></div>
+      <a class="btn btn-primary" href="{{ url_for('add_item') }}"><i class="bi bi-plus-lg me-2"></i>List an item</a>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3"><div class="metric-card"><span class="metric-icon green"><i class="bi bi-box-seam"></i></span><strong>{{ stats.available }}</strong><span>Available on campus</span></div></div>
+      <div class="col-6 col-lg-3"><div class="metric-card"><span class="metric-icon blue"><i class="bi bi-tag"></i></span><strong>{{ stats.listings }}</strong><span>My listings</span></div></div>
+      <div class="col-6 col-lg-3"><div class="metric-card"><span class="metric-icon orange"><i class="bi bi-chat-square-text"></i></span><strong>{{ stats.requests }}</strong><span>My pending requests</span></div></div>
+      <div class="col-6 col-lg-3"><div class="metric-card"><span class="metric-icon purple"><i class="bi bi-recycle"></i></span><strong>{{ stats.completed }}</strong><span>Successful handoffs</span></div></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="panel-card">
+          <div class="panel-heading"><div><h2>Find something useful</h2><p>Fresh listings from students like you.</p></div><a class="text-link" href="{{ url_for('browse') }}">Browse all <i class="bi bi-arrow-right"></i></a></div>
+          <div class="row g-3">{% for item in recent_items %}<div class="col-md-4">{% include "_item_card.html" %}</div>{% else %}<div class="col-12 empty-state">Nothing listed yet. Check back soon or share something of your own.</div>{% endfor %}</div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="panel-card h-100"><div class="panel-heading"><div><h2>Quick links</h2><p>Your community, one click away.</p></div></div>
+          <div class="quick-links">
+            <a href="{{ url_for('my_listings') }}"><span class="quick-icon"><i class="bi bi-card-list"></i></span><span><strong>My listings</strong><small>Manage your items</small></span><i class="bi bi-chevron-right ms-auto"></i></a>
+            <a href="{{ url_for('requests_page') }}"><span class="quick-icon"><i class="bi bi-chat-dots"></i></span><span><strong>Requests</strong><small>Incoming and outgoing</small></span><i class="bi bi-chevron-right ms-auto"></i></a>
+            <a href="{{ url_for('wishlist_page') }}"><span class="quick-icon"><i class="bi bi-heart"></i></span><span><strong>Wishlist</strong><small>Your saved finds</small></span><i class="bi bi-chevron-right ms-auto"></i></a>
+            <a href="{{ url_for('impact') }}"><span class="quick-icon"><i class="bi bi-globe-americas"></i></span><span><strong>My impact</strong><small>See your contribution</small></span><i class="bi bi-chevron-right ms-auto"></i></a>
+          </div>
+        </div>
+      </div>
+      {% if recently_viewed %}
+      <div class="col-12"><div class="panel-card"><div class="panel-heading"><div><h2>Recently viewed</h2><p>Pick up where you left off.</p></div></div>
+        <div class="row g-3">{% for item in recently_viewed %}<div class="col-6 col-lg-3">{% include "_item_card.html" %}</div>{% endfor %}</div>
+      </div></div>
+      {% endif %}
+      <div class="col-12"><div class="panel-card"><div class="panel-heading"><div><h2>Recent activity</h2><p>Updates from your ReUseHub community.</p></div><a class="text-link" href="{{ url_for('notifications_page') }}">All notifications <i class="bi bi-arrow-right"></i></a></div>
+        {% for note in activity %}<a class="activity-row" href="{{ note.url }}"><span class="activity-icon"><i class="bi bi-bell"></i></span><span>{{ note.message }}</span><time>{{ note.created_at }}</time></a>{% else %}<div class="empty-state">You’re all caught up. New requests and updates will show here.</div>{% endfor %}
+      </div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

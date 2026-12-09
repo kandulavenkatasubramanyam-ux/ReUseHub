@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Item requests{% endblock %}
+{% block content %}
+<section class="dashboard-wrap"><div class="container">
+  <div class="page-heading"><span class="eyebrow">Keep the good things moving</span><h1>Requests</h1><p>Manage interest in your items and track the things you’ve requested.</p></div>
+  <div class="row g-4">
+    <div class="col-lg-7"><div class="panel-card"><div class="panel-heading"><div><h2>Incoming requests</h2><p>Students interested in your listings.</p></div><span class="count-pill">{{ incoming|length }}</span></div>
+      {% for req in incoming %}<div class="request-row"><div class="request-avatar">{{ req.requester_name[:1]|upper }}</div><div class="request-main"><div class="d-flex justify-content-between gap-2"><strong>{{ req.requester_name }}</strong><span class="status-badge status-{{ req.status|lower }}">{{ req.status }}</span></div><p>For <a href="{{ url_for('item_details', item_id=req.item_id) }}">{{ req.item_title }}</a></p>{% if req.message %}<blockquote>“{{ req.message }}”</blockquote>{% endif %}<small>{{ req.created_at }}</small>
+        {% if req.status == 'Pending' %}<div class="d-flex gap-2 mt-3"><form method="post" action="{{ url_for('update_request', request_id=req.id, action='accept') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-primary" type="submit">Accept request</button></form><form method="post" action="{{ url_for('update_request', request_id=req.id, action='reject') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-secondary" type="submit">Decline</button></form></div>{% elif req.status == 'Accepted' %}<p class="accepted-hint"><i class="bi bi-check-circle"></i> Ask the buyer to show their handoff QR, then scan it with your phone camera to confirm the exchange.</p>{% endif %}
+      </div></div>{% else %}<div class="empty-state">No incoming requests right now.</div>{% endfor %}
+    </div></div>
+    <div class="col-lg-5"><div class="panel-card"><div class="panel-heading"><div><h2>My requests</h2><p>Items you’ve reached out about.</p></div><span class="count-pill">{{ outgoing|length }}</span></div>
+      {% for req in outgoing %}<div class="outgoing-row"><div><strong><a href="{{ url_for('item_details', item_id=req.item_id) }}">{{ req.item_title }}</a></strong><small>From {{ req.seller_name }} · {{ req.created_at }}</small>{% if req.status in ['Accepted', 'Completed'] %}<small class="seller-contact"><i class="bi bi-person-lines-fill me-1"></i>Arrange your handoff: {{ req.seller_contact }}</small>{% endif %}
+        {% if req.status == 'Accepted' %}
+          {% if req.listing_type == 'Sale' and req.price > 0 %}<div class="transaction-qr"><strong>Pay ₹{{ '%.2f'|format(req.price) }} by UPI</strong>{% if req.seller_upi_id %}<img src="{{ url_for('payment_qr', request_id=req.id) }}" alt="UPI payment QR for {{ req.item_title }}"><small>Scan with your UPI app and verify the payee and amount before paying. ReUseHub does not process or verify payments.</small>{% else %}<small>The seller has not added a UPI ID yet. Contact them to arrange payment.</small>{% endif %}</div>{% elif req.listing_type == 'Sale' %}<div class="transaction-qr"><strong>No payment due</strong></div>{% endif %}
+          <div class="transaction-qr"><strong>Handoff confirmation</strong><img src="{{ url_for('handoff_qr', request_id=req.id) }}" alt="Handoff QR for {{ req.item_title }}"><small>Show this QR to the seller. They scan it with their phone camera to confirm the handoff.</small></div>
+        {% endif %}
+      </div><span class="status-badge status-{{ req.status|lower }}">{{ req.status }}</span></div>{% else %}<div class="empty-state">You haven’t requested an item yet. <a href="{{ url_for('browse') }}">Explore listings</a>.</div>{% endfor %}
+    </div></div>
+  </div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ item.title }}{% endblock %}
+{% block content %}
+<section class="form-page"><div class="container">
+  <div class="form-page-heading"><span class="eyebrow">Your listing</span><h1>Edit item</h1><p>Update the details so students know exactly what to expect.</p></div>
+  <form method="post" enctype="multipart/form-data" class="listing-form panel-card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row g-3">
+      <div class="col-md-8"><label class="form-label" for="title">Item name</label><input class="form-control" id="title" name="title" maxlength="100" required value="{{ request.form.get('title',item.title) }}"></div>
+      <div class="col-md-4"><label class="form-label" for="category">Category</label><select class="form-select" id="category" name="category" required>{% for category in categories %}<option {% if request.form.get('category',item.category) == category %}selected{% endif %}>{{ category }}</option>{% endfor %}</select></div>
+      <div class="col-12"><label class="form-label" for="description">Description</label><textarea class="form-control" id="description" name="description" maxlength="2000" rows="4" required>{{ request.form.get('description',item.description) }}</textarea></div>
+      <div class="col-md-6"><label class="form-label" for="item_condition">Condition</label><select class="form-select" name="item_condition" id="item_condition" required>{% for condition in conditions %}<option {% if request.form.get('item_condition',item.item_condition) == condition %}selected{% endif %}>{{ condition }}</option>{% endfor %}</select></div>
+      <div class="col-md-6"><label class="form-label" for="listing_type">Listing type</label><select class="form-select" name="listing_type" id="listing_type" required>{% for type in ['Sale','Donation','Exchange'] %}<option {% if request.form.get('listing_type',item.listing_type) == type %}selected{% endif %}>{{ type }}</option>{% endfor %}</select></div>
+      <div class="col-md-6" id="priceField"><label class="form-label" for="price">Price (₹)</label><input class="form-control" id="price" name="price" type="number" min="0" step="1" value="{{ request.form.get('price',item.price) }}"></div>
+      <div class="col-md-6" id="exchangeField"><label class="form-label" for="exchange_preference">Exchange preference</label><input class="form-control" id="exchange_preference" name="exchange_preference" value="{{ request.form.get('exchange_preference',item.exchange_preference or '') }}"></div>
+      <div class="col-md-6"><label class="form-label" for="contact">Contact details</label><input class="form-control" id="contact" name="contact" maxlength="160" required value="{{ request.form.get('contact',item.contact) }}"></div>
+      <div class="col-md-6"><label class="form-label" for="image">Replace photo <span class="muted">(optional)</span></label><input class="form-control" id="image" name="image" type="file" accept=".png,.jpg,.jpeg,.gif,.webp,image/png,image/jpeg,image/gif,image/webp"></div>
+      <div class="col-12"><div class="current-image"><img src="{{ item_image_url(item) }}" alt="Current photo"><span>Current listing photo</span></div></div>
+    </div>
+    <div class="form-submit-row"><a href="{{ url_for('my_listings') }}" class="btn btn-link text-secondary">Cancel</a><button type="submit" class="btn btn-primary btn-lg">Save changes</button></div>
+  </form>
+</div></section>
+{% endblock %}
